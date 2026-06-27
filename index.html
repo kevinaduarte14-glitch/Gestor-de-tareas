@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor empresarial de tareas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+<aside class="sidebar" arial-label="Navegacion principal">
+    <div class="brand">
+            <span class="brand-mark" aria-hidden="true"><img src="img/32e4ddf1-7dd2-44b9-bda2-03d7bfae20b9.jpg" alt=""></span>
+            
+              <div>
+                  <strong>Task Manager</strong>
+                  <span>Gestor empresarial de tareas</span>
+              </div>
+    </div>
+    <!-- Botones de navegacion -->
+     <!-- Primer boton -->
+    <nav class="side-nav" aria-label="Vistas">
+        <button class="nav-item is-active" type="button" data-view="board">
+            <span class="nav-icon" aria-hidden="true">📝</span>
+            Tablero
+        </button>
+
+        <!--segundo boton-->
+        <button class="nav-item" type="button" data-view="list">
+            <span class="nav-icon" aria-hidden="true">🧾</span>
+            Lista
+        </button>
+
+        <!-- tercer boton -->
+         <button class="nav-item" type="button" data-view="calendar">
+            <span class="nav-icon" aria-hidden="true">📅</span>
+            Fecha
+        </button>
+
+        <!-- cuarto boton -->
+        <button class="nav-item" type="button" data-view="insights">
+            <span class="nav-icon" aria-hidden="true">🔎</span>
+            Análisis
+          </nav>
+
+<!-- contenedor para los botones de accion -->
+          <section class="side-panel" aria-label="governance-title">
+              <h2 class="title">Gestor empresarial de tareas</h2>
+              <ul class="policy-list">
+                  <li>Responsable unico por tarea</li>
+                  <li>Fecha limite obligatoria</li>
+                  <li>Prioridad ligada al impacto</li>
+                  <li>Seguimineto por avance y estado</li>
+            </ul>
+        </section>
+<!-- boton para resetear el demo -->
+        <button class="ghost-button full-width" id="resetDemo" type="button">
+            <span aria-hidden="true">🔄</span>
+            restaurar
+        </button>
+
+      </aside>
+<!-- contenedor principal -->
+       <main class="main-content">
+         <header class="topbar">
+            <div>
+                <p class="eyebrow">Operaciones internas</p>
+                <h1>centro de tareas</h1>
+            </div>
+    <!-- boton para exportar csv -->
+            <div class="top-action">
+                <button class="ghost-button" id="exportCsv" type="button">
+                    <span aria-hidden="true">📤</span>
+                    CSV
+                </button>
+ <!-- boton para abrir modal de nueva tarea -->
+                 <button class="primary-button" id="openTaskModal" type="button">
+                    <span aria-hidden="true">➕</span>
+                    Nueva tarea
+                </button>
+
+
+            </div>
+
+         </header>
+<!-- contenedor para los indicadores -->
+ <!-- indicadores -->
+  <!-- primer indicador -->
+         <section class="metrics-grid" aria-label="Indicadores">
+            <article class="metric">
+                <span class="metric-label">Activas</span>
+                <strong id="metricActive">0</strong>
+                <small>Tareas pendientes o en proceso</small>
+            </article>
+<!-- segundo indicador -->
+            <article class="metric">
+                <span class="metric-label">Vencidas</span>
+                <strong id="metricOverdue">0</strong>
+                <small>Requieren decision o escalamiento</small>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Hoy</span>
+                <strong id="metricToday">0</strong>
+                <small>Compromisos del día  </small>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Cumplimiento</span>
+                <strong id="metricCompletion">0%</strong>
+                <small>Tareas cerradas sobre total </small>
+            </article>
+         
+         </section>
+
+<section class="workspace" aria-label="Gestión de tareas">
+                    <div class="filters-bar">
+                        <label class="search-box">
+                            <span aria-hidden="true">&#x1F50E</span>
+                            <input type="search" class="search-box1" id="searchInpunt" aria-label="Buscar tareas" placeholder="Buscar por título, responsable, área o etiqueta">
+                        </label>
+                        <select id="statusFilter" aria-label="Filtrar por estado">
+                            <option value="all">Todos los estados</option>
+                        </select>
+                        <select id="priorityFilter" aria-label="Filtrar por prioridad">
+                            <option value="all">Todas las prioridades</option>
+                        </select>
+                        <select id="assigneeFilter" aria-label="Filtrar por responsable">
+                            <option value="all">Todos los responsables</option>
+                        </select>
+                        <select id="dateFilter" aria-label="Filtrar por fecha">
+                            <option value="all">Todas las fechas</option>
+                            <option value="today">Vencen hoy</option>
+                            <option value="week">Próximos 7 días</option>
+                            <option value="overdue">Vencidas</option>
+                        </select>
+                        <button class="icon-button" id="clearFilter" type="button" aria-label="Limpiar filtros" title="Limpiar filtros">x</button>
+                    </div>
+                       <div class="view-toolbar">
+                        <p id="resultSummary">0 tareas</p>
+                        <select id="sortSelect" aria-label="Ordenar tareas">
+                          <option value="dueAsc">Fecha límite: más cercana</option>  
+                          <option value="priorityDesc">Prioridad: mayor impacto</option>  
+                          <option value="updateDesc">Actualización: reciente</option>  
+                          <option value="progressAsc">Avance: menor primero</option>  
+                        </select>
+                    </div>
+                    <section class="view-panel is-active" id="boarView" data-panel="board" aria-label="Tablero Kanban">
+                        <div class="kanban-board" id="kanbanBoard"></div>
+                    </section>
+
+                    <section class="view-panel" id="listView" data-panel="list" aria-label="Lista de tareas">
+                    <div class="table-wrap">
+                        <table>
+                         <thead>
+                            <tr>
+                                <th>Tarea</th>
+                                <th>Responsable</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Fecha límite</th>
+                                <th>Avance</th>
+                                <th>Acciones</th>
+                            </tr>
+                         </thead>
+                         <tbody id="taskTableBody"></tbody>
+                    </table>
+                 </div>
+                 </section>
+
+                 <section class="view-panel" id="calendarView" data-panel="calendar" aria-label="Tareas por fecha">
+                    <div class="date-groups" id="dateGroups"></div>
+                 </section>
+
+                 <section class="view-panel" id="insightsView" data-panel="insights" aria-label="Análisis de tareas">
+                    <div class="insights-grid">
+                        <section class="analysis-panel">
+                            <h2>Carga por responsable</h2>
+                            <div id="workloadChart" class="bar-list"></div>
+                        </section>
+                        <section class="analysis-panel">
+                            <h2>Distribución por área</h2>
+                            <div id="departmentChart" class="bar-list"></div>
+                        </section>
+                        <section class="analysis-panel wide">
+                            <h2>Recomendaciones operativas</h2>
+                            <div id="recommendatations" class="recommendatations"></div>
+                        </section>
+                    </div>
+
+                 </section>
+
+                 <div class="empty-state" id="emptyState" hidden>
+                    <strong>No hay tareas con esos filtros.</strong>
+                    <span>Ajusta la búsqueda o crea una nueva tarea para continuar.</span>
+                 </div>
+            </section>
+       </main>
+    </div>
+
+    <div class="modal" id="taskModal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div>
+
+                    <p class="eyebrow">Registro de trabajo</p>
+                    <h2 id="modalTitle">Nueva tarea</h2>
+                </div>
+                <button class="icon-button" type="button" data-close-modal aria-label="Cerrar formulario" title="Cerrar">x</button>
+            </div>
+
+            <form id="taskFrom" class="task-from">
+                <input type="hidden" id="taskId">
+                <div class="form-row full">
+                    <label for="taskTitle">Título</label>
+                    <input type="text" id="taskTitle" name="title" maxlength="90" required placeholder="Ej. Preparar informe de ventas Q2">
+                </div>
+                <div class="form-row full">
+                    <label for="taskDescription">Descripción</label>
+                    <textarea name="description" id="taskDescription" row="3" maxlength="400" placeholder="contexto,criterio de exito o dependencias importantes"></textarea>
+                    </select>
+                </div>
+                </div>
+                <div class="form-row">
+                    <label for="taskDescription">Estado</label>
+                    <select name="status" id="taskStatus" required>
+                        <option value="pending">Pendiente</option>
+                        <option value="in_progress">En proceso</option>
+                        <option value="completed">Terminada</option>
+                        <option value="canceled">Cancelada</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="taskPriotity">Prioridad</label>
+                    <select name="priority" id="taskPriotity" required>
+                        <option value="critical">Crítica</option>
+                        <option value="high">Alta</option>
+                        <option value="medium">Media</option>
+                        <option value="low">Baja</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="taskAssignee">Responsable</label>
+                    <input id="taskAssignee" name="assignee" type="text" maxlength="60" required placeholder="Nombre del responsable">
+                </div>
+                <div class="form-row">
+                    <label for="taskDepartment">Área</label>
+                    <input id="taskDepartment" name="department" type="text" maxlength="60" required placeholder="Ej. Finanzas">
+                </div>
+                <div class="form-row">
+                    <label for="taskProject">Proyecto</label>
+                    <input id="taskProject" name="project" type="text" maxlength="60" placeholder="Cierre mensual">
+                </div>
+                <div class="form-row">
+                    <label for="taskEstimate">Horas estimadas____</label>
+                    <input id="taskEstimate" name="estimate" type="number" min="0" max="999" step="0.5" placeholder="4">
+                </div>
+                <div class="form-row">
+                    <label for="taskStartDate">Horas estimadas____</label>
+                    <input id="taskStartDate" name="startDate" type="date" required>
+                </div>
+                <div class="form-row ">
+                    <label for="taskDueDate">Fecha límite</label>
+                    <input id="taskDueDate" name="dueDate" type="date" required>
+                </div>
+                <div class="form-row full">
+                    <label for="taskProgress">Avance</label>
+                    <div class="range-line">
+                        <input id="taskProgress" name="progress" type="rage" min="0" max="100%" step="5" value="0">
+                        <output id="progressOutput" for="taskProgress">0%</output>
+                    </div>  
+                </div>
+                <div class="form-row full">
+                    <label for="taskTags">Etiquetas</label>
+                    <input id="taskTags" name="tags" type="text" maxlength="120" placeholder="Separadas por como: legal, cliente, urgente">
+                </div>
+                <div class="form-actions">
+                    <button class="ghost-button" type="button" data-close-modal>Cancelar</button>
+                    <button class="primary-button" type="submit">Guardar</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
